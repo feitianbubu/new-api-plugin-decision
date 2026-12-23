@@ -11,6 +11,8 @@ locale: zh-CN
 
 现有的阿里渠道可以直接用，前提是 API 地址填业务空间专属地址，例如 `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com`，然后把 `decision-model` 加进渠道的模型列表。公共地址 `https://dashscope.aliyuncs.com` 不提供决策模型，地址留空的渠道也不行。
 
+测试时也可以用试用地址 `https://trial.cn-beijing.maas.aliyuncs.com`，不需要业务空间 ID。它限流较低，也没有 SLA，生产环境请用专属地址。
+
 也可以新建任务插件类型的渠道并绑定本插件。每家厂商建一个渠道，密钥和 API 地址都填该厂商的。
 
 ## 模型与接口

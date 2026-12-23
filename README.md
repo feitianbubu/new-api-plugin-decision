@@ -12,6 +12,8 @@ One API for decision models from several vendors, in the System One format. A de
 
 An existing Alibaba channel works when its API address is the workspace address, for example `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com`. Add `decision-model` to the channel's models. The shared address `https://dashscope.aliyuncs.com` does not serve decision models, and neither does a channel that leaves the address empty.
 
+For testing, the trial address `https://trial.cn-beijing.maas.aliyuncs.com` also works and needs no workspace ID. It has lower rate limits and no SLA, so use the workspace address in production.
+
 A Task Plugin channel bound to this plugin works too. Use one channel per vendor, with that vendor's API key and API address.
 
 ## Models and endpoints
