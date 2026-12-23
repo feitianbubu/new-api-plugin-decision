@@ -8,7 +8,7 @@
     "/v1/systemone": {
       "post": {
         "summary": "决策模型",
-        "description": "统一决策模型接口，采用 System One 格式，用 model 选择厂商。请求原样转给厂商，字段与限制以厂商文档为准。\n\n百炼 decision-model: https://help.aliyun.com/zh/model-studio/decision-model-api",
+        "description": "统一决策模型接口，采用 System One 格式，用 model 选择厂商。厂商自己的字段原样透传，限制以厂商文档为准；图片字段由网关统一转换。\n\n百炼 decision-model: https://help.aliyun.com/zh/model-studio/decision-model-api",
         "requestBody": {
           "required": true,
           "content": {
@@ -49,8 +49,7 @@
                           ]
                         },
                         "instructions": {
-                          "type": "string",
-                          "description": "问题描述或评判标准"
+                          "description": "问题描述或评判标准，可为文本、对象或数组"
                         },
                         "criteria": {
                           "description": "choice 为选项名到说明的映射，score 为从低到高的等级数组，noul 可省略"
@@ -61,6 +60,38 @@
                       "billing": {
                         "type": "noul",
                         "instructions": "是否与账单有关？"
+                      }
+                    }
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "所有问题共用的图片：URL、data URL 或 Base64。多张用 images（数组），与 assets 二选一",
+                    "example": "https://dashscope.oss-cn-beijing.aliyuncs.com/images/dog_and_girl.jpeg"
+                  },
+                  "assets": {
+                    "type": "object",
+                    "description": "按引用名使用的图片，引用名写在 state、instructions 或 criteria 里，与 Jev 写法相同",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "image"
+                          ]
+                        },
+                        "url": {
+                          "type": "string",
+                          "description": "图片 URL"
+                        },
+                        "data_base64": {
+                          "type": "string",
+                          "description": "图片的 Base64，不带 data: 前缀"
+                        },
+                        "format": {
+                          "type": "string",
+                          "description": "图片格式，如 png、jpg"
+                        }
                       }
                     }
                   }

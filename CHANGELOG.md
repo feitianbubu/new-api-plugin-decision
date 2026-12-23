@@ -13,6 +13,7 @@ translations:
 ### Added
 
 - Call the Alibaba Bailian `decision-model` through `POST /v1/systemone`, on an existing Alibaba channel or a Task Plugin channel.
+- Send images by URL, Base64 or file upload, with top-level image fields or Jev's `assets`.
 
 ### Migration
 
