@@ -87,4 +87,7 @@ export const native = {
   renderSystemOne: function (ctx, task) {
     return task.data;
   },
+  error: function (ctx, error) {
+    return { error: { code: error.code, message: error.message } };
+  },
 };
