@@ -1,0 +1,140 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "决策模型",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/systemone": {
+      "post": {
+        "summary": "决策模型",
+        "description": "统一决策模型接口，采用 System One 格式，用 model 选择厂商。请求原样转给厂商，字段与限制以厂商文档为准。\n\n百炼 decision-model: https://help.aliyun.com/zh/model-studio/decision-model-api",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "state",
+                  "questions"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "enum": [
+                      "decision-model"
+                    ],
+                    "example": "decision-model"
+                  },
+                  "state": {
+                    "description": "待判断的内容，可为文本、对象或数组",
+                    "example": "我被重复扣款了，请尽快退款。"
+                  },
+                  "questions": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "required": [
+                        "type"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "choice",
+                            "noul",
+                            "score"
+                          ]
+                        },
+                        "instructions": {
+                          "type": "string",
+                          "description": "问题描述或评判标准"
+                        },
+                        "criteria": {
+                          "description": "choice 为选项名到说明的映射，score 为从低到高的等级数组，noul 可省略"
+                        }
+                      }
+                    },
+                    "example": {
+                      "billing": {
+                        "type": "noul",
+                        "instructions": "是否与账单有关？"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "判断结果，answers 的键与请求中的问题名一致",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string"
+                    },
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "choice",
+                              "noul",
+                              "score"
+                            ]
+                          },
+                          "choice": {
+                            "type": "string"
+                          },
+                          "noul": {
+                            "type": "number"
+                          },
+                          "score": {
+                            "type": "number"
+                          },
+                          "confidence": {
+                            "type": "number"
+                          },
+                          "probabilities": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "number"
+                            }
+                          },
+                          "legend": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "input_tokens": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
