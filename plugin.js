@@ -7,11 +7,11 @@ export const meta = {
     en: "One System One API for decision models from several vendors (Alibaba Bailian)",
     zh: "统一决策模型接口，采用 System One 格式，支持多家厂商（阿里云百炼）",
   },
-  version: "1.0.0",
+  version: "1.1.0",
   author: { name: "feitianbubu", url: "https://github.com/feitianbubu" },
   website: "https://github.com/feitianbubu/new-api-plugin-decision",
-  // Alibaba channels serve decision models with the same address and key.
-  channelTypes: [17],
+  // Alibaba channels serve decision models with the same address and key; an OpenAI channel reaches a gateway that serves this route.
+  channelTypes: [17, 1],
   models: ["decision-model"],
   fetchMode: "per_task",
   // Models read state as text, so member order is part of the input.
@@ -38,8 +38,9 @@ function modelOf(ctx) {
 }
 
 function backendOf(ctx) {
-  const model = modelOf(ctx);
-  if (!Object.prototype.hasOwnProperty.call(BACKENDS, model)) throw new Error("Unsupported decision model " + model);
+  // A gateway may know the model by another name, mapped on the channel.
+  const model = [ctx.upstreamModel, ctx.model].find((name) => Object.prototype.hasOwnProperty.call(BACKENDS, name));
+  if (!model) throw new Error("Unsupported decision model " + modelOf(ctx));
   return BACKENDS[model];
 }
 
@@ -102,7 +103,8 @@ function bailianBody(requestBody) {
 export function buildSubmitRequest(ctx) {
   const backend = backendOf(ctx);
   return {
-    url: ctx.baseUrl.replace(/\/+$/, "") + backend.path,
+    // The context does not carry the channel type, so the address tells the vendor from a gateway.
+    url: ctx.baseUrl.replace(/\/+$/, "") + (/aliyuncs\.com/i.test(ctx.baseUrl) ? backend.path : "/v1/systemone"),
     method: "POST",
     headers: { Authorization: "Bearer " + ctx.apiKey, "Content-Type": "application/json", Accept: "application/json" },
     body: { ...backend.body(ctx.requestBody), model: modelOf(ctx) },

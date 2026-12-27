@@ -16,6 +16,8 @@ For testing, the trial address `https://trial.cn-beijing.maas.aliyuncs.com` also
 
 A Task Plugin channel bound to this plugin works too. Use one channel per vendor, with that vendor's API key and API address.
 
+An existing OpenAI channel works when the gateway behind it serves `POST /v1/systemone`. Add `decision-model` to the channel's models.
+
 ## Models and endpoints
 
 | Vendor | Models | Vendor documentation |
